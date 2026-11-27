@@ -110,9 +110,10 @@ def star(pen, cx, cy, r, fill):
 def paint_australia_sanctions(pen, x0, y0, x1, y1):
     """Australia sanctions: a gold shield holding the scales of justice."""
     pen.rectangle([x0, y0, x1, y1], fill=NAVY)
-    # faint stars scattered on the navy field
+    # faint stars scattered on the navy field, two of them twinkling low
     for sx, sy in [(x0 + 28, y0 + 18), (x0 + 84, y0 + 12), (x0 + 150, y0 + 22),
-                   (x1 - 84, y0 + 14), (x1 - 36, y0 + 26), (x0 + 210, y0 + 12)]:
+                   (x1 - 84, y0 + 14), (x1 - 36, y0 + 26), (x0 + 210, y0 + 12),
+                   (x0 + 52, y0 + 96), (x1 - 56, y0 + 100)]:
         pen.ellipse([sx - 2, sy - 2, sx + 2, sy + 2], fill=CARD)
     # gold shield, centre
     hx, hy = (x0 + x1) // 2, y0 + 84
@@ -172,10 +173,12 @@ def paint_japan_defence(pen, x0, y0, x1, y1):
                 fill=INK)
     pen.polygon([(jx - 30, jy - 2), (jx - 22, jy - 12), (jx - 16, jy - 2)],
                 fill=INK)
-    # sea band across the lower half
+    # sea band across the lower half, with a second row of wavelets
     pen.rectangle([x0, y0 + 108, x1, y1], fill=SEA)
     for wx in range(x0 + 16, x1 - 10, 52):
         pen.arc([wx, y0 + 118, wx + 36, y0 + 132], 200, 340, fill=CARD, width=2)
+    for wx in range(x0 + 40, x1 - 10, 52):
+        pen.arc([wx, y0 + 132, wx + 30, y0 + 144], 200, 340, fill=CARD, width=2)
     # warship silhouette on the sea
     bx, by = (x0 + x1) // 2, y0 + 126
     pen.polygon([(bx - 96, by), (bx + 96, by), (bx + 78, by + 20),
